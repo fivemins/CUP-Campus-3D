@@ -418,18 +418,11 @@ def ground(E, cS, M):
         m.face([g(r1, a, hd), g(r1 + .05, a, hd), g(r1 + .05, b, hd), g(r1, b, hd)], M['slab'])      # coping overhang soffit
         m.face([g(r0 - .02, b, hd - .04), g(r0 - .02, a, hd - .04), g(r0 - .02, a, hh), g(r0 - .02, b, hh)], M['slab'])
     m.face([(cx + r0 * math.cos(t), cy + r0 * math.sin(t), hd - .04) for t in T[:-1]], E.soil)
-    # smooth curved paved stone footpath with slim dark kerb inside triangular lawnA (Photo 1)
+    # line of the former footpath in lawnA (path and its hedges removed 2026-12-31 at the user's request); only keeps the random stream of the grass
     ctrl_lp = [(156.2, -206.4), (150.6, -205.2), (145.4, -202.0), (141.2, -197.2), (138.8, -191.4), (139.2, -186.2)]
     import campus_s as _cs_lp
     LP, _ = _cs_lp.resample(_cs_lp.fillet(ctrl_lp, 5.5, 9), 1.1)
-    lawn_path = [tuple(p) for p in LP]; LPN = []
-    for i, p in enumerate(LP): a, b = LP[max(0, i - 1)], LP[min(len(LP) - 1, i + 1)]; v = (b - a) / np.linalg.norm(b - a); LPN.append(np.array([-v[1], v[0]]))
-    for i in range(len(LP) - 1):
-        a, b, na, nb = LP[i], LP[i + 1], LPN[i], LPN[i + 1]; hw_ = .68
-        m.face([(*(a - na * hw_), .058), (*(b - nb * hw_), .058), (*(b + nb * hw_), .058), (*(a + na * hw_), .058)], pw, [tuple(a - na * hw_), tuple(b - nb * hw_), tuple(b + nb * hw_), tuple(a + na * hw_)])
-        for sg in (-1, 1):
-            p0, p1, q0, q1 = a + na * sg * hw_, b + nb * sg * hw_, a + na * sg * (hw_ + .075), b + nb * sg * (hw_ + .075)
-            m.face([(*v, .070) for v in (ccw([tuple(p0), tuple(p1), tuple(q1), tuple(q0)]))], M['lampD'])
+    lawn_path = [tuple(p) for p in LP]
     # round granite sphere bollards (r=0.235 on low collar base, total h=0.55) around planter, Student Centre GLZ apron & west forecourt (Photos 1 & 6)
     def bollard(x, y, z0=0.):
         m.cyl(x, y, .19, .18, z0 - .02, z0 + .09, M['bolG'], 16); m.cyl(x, y, .14, .14, z0 + .09, z0 + .14, M['bolG'], 14); m.ball(x, y, z0 + .32, .235, M['bolG'], 18)
@@ -468,17 +461,11 @@ def furnish(E, cS, cV, M, P, lawnA, isl, K, I, lawn_path, cars):
         tree(me, x, y, s); m.cyl(x, y, .13 * s + .03, .12 * s + .03, 0, 1.25, M['trunkw'], 12); a0 = u(0, 2)
         for k in range(3): a = a0 + 2.094 * k; m.tube((x + 1.35 * math.cos(a), y + 1.35 * math.sin(a), 0), (x + .10 * math.cos(a), y + .10 * math.sin(a), 2.05), .032, M['stake'], 6)
         for k in range(3): a, b = a0 + 2.094 * k, a0 + 2.094 * (k + 1); m.tube((x + .2 * math.cos(a), y + .2 * math.sin(a), 1.9), (x + .2 * math.cos(b), y + .2 * math.sin(b), 1.9), .028, M['stake'], 5)
-    # lawn west of A: staked ginkgos, central evergreen pine, clipped round shrubs, low boxwood borders along curved path (Photo 1)
+    # lawn west of A: staked ginkgos, central evergreen pine, clipped round shrubs (Photo 1)
     for i, (x, y, s) in enumerate(((172.0, -161.6, .62), (160.8, -162.9, .72), (152.0, -171.8, .82), (141.8, -182.6, .78), (143.2, -190.4, .60), (154.2, -180.4, .55))): staked(x, y, s, GK[i % len(GK)])
     tree(CO[2], 157.6, -173.6, .52); tree(CO[1], 148.6, -193.6, .56); tree(BR[0], 151.6, -199.6, .80); tree(GG[2], 153.2, -188.2, .74); tree(MP[0], 147.8, -198.2, .95); tree(MP[1], 160.8, -176.2, .9)
     for x, y, s in ((154.8, -168.7, .95), (163.6, -160.2, 1.0), (145.4, -178.2, 1.05), (139.3, -184.9, .95), (136.4, -191.2, .95), (137.8, -196.2, 1.05), (145.0, -205.2, .95), (154.2, -204.2, 1.1), (155.4, -194., 1.2), (155.2, -184.4, 1.05), (168., -160.4, .9)): bush(x, y, s)
     for y in np.arange(-204.2, -182, 1.5): shrub(156.0 + u(-.2, .2), y, u(.55, .8))
-    # low trimmed boxwood hedges bordering the smooth curved path in lawnA (preserve campus_s.RS state!)
-    rs_st = campus_s.RS.bit_generator.state
-    for a, b in zip(lawn_path[::2], lawn_path[2::2]):
-        a_, b_ = np.array(a, float), np.array(b, float); v = (b_ - a_) / np.linalg.norm(b_ - a_); n_ = np.array([-v[1], v[0]])
-        for sg in (-1, 1): p0, p1 = a_ + n_ * sg * 1.02, b_ + n_ * sg * 1.02; hedge(p0[0], p0[1], p1[0], p1[1], .38, .35, z=.045)
-    campus_s.RS.bit_generator.state = rs_st
     # island in front of the louvred block and the circular stone planter tree (Photos 1 & 6)
     tree(CO[2], 121.4, -212.3, .42); tree(BR[3], 128.2, -196.8, .92, .48)
     [bush(x, y, s) for x, y, s in ((129.4, -212.6, 1.25), (118., -212.8, 1.3), (118.3, -205.4, 1.0), (123.8, -203.6, .95), (127.2, -206.6, .9))]; [shrub(x, -214.2, .62) for x in np.arange(117.6, 130.6, 1.15)]
@@ -491,15 +478,15 @@ def furnish(E, cS, cV, M, P, lawnA, isl, K, I, lawn_path, cars):
     hedge(60.4, -203.95, 96.8, -203.95, .7, .5); [bush(x, -204.8, u(.6, .9), .03) for x in np.arange(61.4, 96.2, 2.3)]
     tree(BR[3], 63.6, -194.6, .5); bush(65.2, -195.0, 1.2, -.02); tree(MP[1], 39.6, -178.8, 1.1); bush(39.4, -183.6, 1.4, -.05)
     m.build(cS)
-    # grass blades (skip curved stone path in lawnA)
+    # grass blades (the strip of the former path has its own random stream)
     LP_arr = np.array(lawn_path, float)
-    on_lpath = lambda x, y: campus_s.dist(np.array([x, y]), LP_arr) < 1.05
+    on_lpath = lambda x, y: campus_s.dist(np.array([x, y]), LP_arr) < 1.05; RP = np.random.default_rng(1231)
     lawns = (lawnA, isl)
     for poly in lawns:
         X, Y = [p[0] for p in poly], [p[1] for p in poly]; q = inset(poly if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1])) > 0 else poly[::-1], .02)
         for x in np.arange(min(X) + .5, max(X), 1.):
             for y in np.arange(min(Y) + .5, max(Y), 1.):
-                if all(inside((x + a, y + b), q) for a in (-.34, .34) for b in (-.34, .34)) and not (poly is lawnA and on_lpath(x, y)): inst(E.GP[int(RT.integers(len(E.GP)))], cV, x, y, .045, 1, rz=int(RT.integers(4)) * math.pi / 2, sc=(.5, .5, u(.55, .85)))
+                if all(inside((x + a, y + b), q) for a in (-.34, .34) for b in (-.34, .34)): R = RP if poly is lawnA and on_lpath(x, y) else RT; inst(E.GP[int(R.integers(len(E.GP)))], cV, x, y, .045, 1, rz=int(R.integers(4)) * math.pi / 2, sc=(.5, .5, R.uniform(.55, .85)))
     LT, LS = E.LT, E.LS
     for x in np.arange(40, 198, 2.):
         for y in np.arange(-236, -150, 2.):

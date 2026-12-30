@@ -350,9 +350,8 @@ def site(E, camp, cS, cV, protos, cars):
     for l in np.arange(18.6, 25, 1.7): bush(*W(u(-4.6, -1.2), l), u(.7, 1.05))
     for l in np.arange(31.6, 45.5, 2.1): bush(*W(u(-4.4, -1.2), l), u(.6, 1.))
     for r in np.arange(24.6, 48, 3.1): bush(*W(r, -1.5), u(.5, .8))
-    # ---- granite ball bollards, orange post, bicycles in front of the steps
+    # ---- granite ball bollards, bicycles in front of the steps
     for r, l in [(3.7 + 1.85 * k, -3.52) for k in range(4)] + [(-4.7, 2.6 + 1.9 * k) for k in range(6)]: x, y = W(r, l); m.cyl(x, y, .15, .15, -.03, .10, M['gran'], 16); m.ball(x, y, .30, .235, M['gran'], 18)
-    x, y = W(-8.0, 19.6); X = lambda a, b, z: (*(np.array([x, y]) + RH * a + LH * b), z); m.box(-.55, .55, -.4, .4, -.03, 2.05, M['orb'], X=X); m.box(-.75, .75, -.65, .65, 2.05, 2.22, M['orb'], X=X, bottom=True); m.box(-.42, .42, -.408, -.40, .9, 1.75, M['gd'], X=X)
     BK = [o for o in bpy.data.meshes if o.name.startswith('Bicycle')]
     def bike(x, y, a, z=0.): o = inst(BK[int(RC.integers(len(BK)))], cS, x, y, z, 1, rz=a, sc=(1, 1, 1)); o.rotation_euler[0] = .10 + RC.normal(0, .02)
     ar = math.atan2(RH[1], RH[0])
