@@ -15,7 +15,7 @@
 ## 直接逛
 
 1. 安装 [Blender 5.2](https://www.blender.org/download/) 或更新版本。
-2. 在本仓库的 Releases 页面下载 `cup_campus_3d.blend` 并打开。
+2. 在 [Releases](https://github.com/fivemins/CUP-Campus-3D/releases/latest) 页面下载 `cup_campus_3d.blend`（约 626 MB）并打开。
 3. 把鼠标放在三维视图里，按 `` Shift + ` `` 进入漫游，用 W A S D 移动，Shift 加速，鼠标左键确认退出。
 4. 按 `N` → 视图，或在集合 `06_Cameras` 里选一个机位，按 `Ctrl + 小键盘 0` 切换过去，`F12` 渲染。
 
@@ -26,7 +26,7 @@
 需要 Windows：招牌文字用到系统自带的华文行楷、华文新魏、方正舒体、楷体、黑体、Arial 和 Times New Roman。仓库不包含字体文件，换系统时要自己替换 `scripts/` 里的字体路径。
 
 ```powershell
-# 生成场景，约 8 分钟，得到 cup_campus_sample.blend
+# 生成场景，约 8–15 分钟，得到 cup_campus_sample.blend
 blender -b --factory-startup --python-exit-code 1 -P scripts/build.py
 
 # 渲染：输出目录 尺寸倍数 采样 机位
